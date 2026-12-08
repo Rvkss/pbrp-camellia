@@ -1,0 +1,25 @@
+name: Extract Stock Boot V14.0.6.0.TKSINXM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download Fastboot ROM and Extract boot.img
+        run: |
+          curl -fL --retry 3 -o rom.tgz "https://bigota.d.miui.com/V14.0.6.0.TKSINXM/camellia_in_global_images_V14.0.6.0.TKSINXM_20230922.0000.00_13.0_in_940393ef3c.tgz"
+          tar -xzf rom.tgz --wildcards "*/images/boot.img"
+          mv */images/boot.img ./stock_boot_V14.0.6.0.TKSINXM.img
+          ls -lh stock_boot_V14.0.6.0.TKSINXM.img
+
+      - name: Upload to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: stock-boot-14.0.6.0-${{ github.run_number }}
+          name: Stock Boot V14.0.6.0.TKSINXM
+          files: stock_boot_V14.0.6.0.TKSINXM.img
